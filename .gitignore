@@ -1,0 +1,12 @@
+# Backend (Maven / IntelliJ)
+backend/target/
+backend/HELP.md
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+
+# Variables de entorno locales (claves)
+.env
