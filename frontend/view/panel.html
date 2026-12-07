@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiTrack | Panel</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="logo"><span class="logo-mark">LT</span> LogiTrack</div>
+        <nav>
+            <button class="nav-item active" data-section="resumen">Resumen</button>
+            <button class="nav-item" data-section="bodegas">Bodegas</button>
+            <button class="nav-item" data-section="productos">Productos</button>
+            <button class="nav-item" data-section="movimientos">Movimientos</button>
+            <button class="nav-item admin-only" data-section="auditoria">Auditoría</button>
+        </nav>
+        <div class="user-box">
+            <div><strong id="user-name"></strong> <span id="user-rol" class="tag"></span></div>
+            <div class="muted small">Sesión vence: <span id="user-exp"></span></div>
+            <button id="btn-salir" class="btn btn-ghost">Cerrar sesión</button>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div id="mensaje" class="alert hidden"></div>
+
+        <!-- ============ RESUMEN: GET /reportes/resumen ============ -->
+        <section id="resumen" class="section">
+            <header class="section-head">
+                <h2>Resumen general</h2>
+                <button class="btn" data-refresh="resumen">Actualizar</button>
+            </header>
+            <div class="kpis" id="kpis"></div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Stock total por bodega</h3>
+                    <div id="stock-bodegas"></div>
+                </div>
+                <div class="card">
+                    <h3>Productos más movidos</h3>
+                    <div id="mas-movidos"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Productos con stock bajo (&lt; 10)</h3>
+                <div id="stock-bajo"></div>
+            </div>
+        </section>
+
+        <!-- ============ BODEGAS: /bodegas ============ -->
+        <section id="bodegas" class="section hidden">
+            <header class="section-head">
+                <h2>Bodegas</h2>
+            </header>
+            <form id="form-bodega" class="card form form-inline admin-only">
+                <h3 id="titulo-form-bodega">Nueva bodega</h3>
+                <input type="hidden" name="id">
+                <label>Nombre <input name="nombre" required minlength="3" maxlength="80"></label>
+                <label>Ubicación <input name="ubicacion" required minlength="3" maxlength="120"></label>
+                <label>Capacidad <input name="capacidad" type="number" min="1" required></label>
+                <label>Encargado <input name="encargado" required minlength="3" maxlength="80"></label>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <button class="btn btn-ghost" type="reset">Cancelar</button>
+                </div>
+            </form>
+            <div class="card"><div id="tabla-bodegas"></div></div>
+            <div class="card hidden" id="card-inventario">
+                <h3 id="titulo-inventario"></h3>
+                <div id="tabla-inventario"></div>
+            </div>
+        </section>
+
+        <!-- ============ PRODUCTOS: /productos ============ -->
+        <section id="productos" class="section hidden">
+            <header class="section-head">
+                <h2>Productos</h2>
+                <div class="filters">
+                    <input id="filtro-categoria" placeholder="Filtrar por categoría">
+                    <button class="btn" id="btn-filtrar-productos">Filtrar</button>
+                    <button class="btn" id="btn-stock-bajo">Solo stock bajo</button>
+                </div>
+            </header>
+            <form id="form-producto" class="card form form-inline admin-only">
+                <h3 id="titulo-form-producto">Nuevo producto</h3>
+                <input type="hidden" name="id">
+                <label>Nombre <input name="nombre" required minlength="2" maxlength="80"></label>
+                <label>Categoría <input name="categoria" required minlength="2" maxlength="50"></label>
+                <label>Precio <input name="precio" type="number" min="1" step="0.01" required></label>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <button class="btn btn-ghost" type="reset">Cancelar</button>
+                </div>
+                <p class="muted small full">El stock empieza en 0 y solo cambia con movimientos (ENTRADA / SALIDA).</p>
+            </form>
+            <div class="card"><div id="tabla-productos"></div></div>
+        </section>
+
+        <!-- ============ MOVIMIENTOS: /movimientos ============ -->
+        <section id="movimientos" class="section hidden">
+            <header class="section-head">
+                <h2>Movimientos de inventario</h2>
+            </header>
+            <form id="form-movimiento" class="card form">
+                <h3>Registrar movimiento</h3>
+                <div class="form-row">
+                    <label>Tipo
+                        <select name="tipo" id="mov-tipo">
+                            <option value="ENTRADA">ENTRADA</option>
+                            <option value="SALIDA">SALIDA</option>
+                            <option value="TRANSFERENCIA">TRANSFERENCIA</option>
+                        </select>
+                    </label>
+                    <label id="lbl-origen">Bodega origen <select name="bodegaOrigenId" class="select-bodegas"></select></label>
+                    <label id="lbl-destino">Bodega destino <select name="bodegaDestinoId" class="select-bodegas"></select></label>
+                </div>
+                <div id="detalles"></div>
+                <div class="actions">
+                    <button class="btn" type="button" id="btn-agregar-detalle">+ Agregar producto</button>
+                    <button class="btn btn-primary" type="submit">Registrar</button>
+                </div>
+            </form>
+            <div class="card">
+                <div class="section-head">
+                    <h3>Historial</h3>
+                    <div class="filters">
+                        <label class="small">Desde <input type="date" id="rango-inicio"></label>
+                        <label class="small">Hasta <input type="date" id="rango-fin"></label>
+                        <button class="btn" id="btn-rango">Filtrar por fechas</button>
+                        <button class="btn btn-ghost" id="btn-todos-mov">Ver todos</button>
+                    </div>
+                </div>
+                <div id="tabla-movimientos"></div>
+            </div>
+        </section>
+
+        <!-- ============ AUDITORIA: /auditorias (solo ADMIN) ============ -->
+        <section id="auditoria" class="section hidden">
+            <header class="section-head">
+                <h2>Auditoría de cambios</h2>
+                <div class="filters">
+                    <input id="aud-usuario" placeholder="Usuario (ej. admin)">
+                    <select id="aud-operacion">
+                        <option value="">Todas las operaciones</option>
+                        <option>INSERT</option>
+                        <option>UPDATE</option>
+                        <option>DELETE</option>
+                    </select>
+                    <button class="btn" id="btn-auditoria">Buscar</button>
+                </div>
+            </header>
+            <div class="card"><div id="tabla-auditoria"></div></div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/panel.js"></script>
+</body>
+</html>

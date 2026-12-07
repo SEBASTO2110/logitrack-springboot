@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiTrack | Iniciar sesión</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+<main class="auth">
+    <section class="auth-brand">
+        <div class="logo"><span class="logo-mark">LT</span> LogiTrack</div>
+        <h1>Control de bodegas e inventario, con trazabilidad completa.</h1>
+        <p>Entradas, salidas y transferencias entre bodegas. Cada cambio queda auditado con fecha, usuario y valores anteriores.</p>
+        <ul class="auth-hint">
+            <li><strong>admin</strong> / admin123 <span class="tag tag-admin">ADMIN</span></li>
+            <li><strong>empleado</strong> / empleado123 <span class="tag">EMPLEADO</span></li>
+        </ul>
+    </section>
+
+    <section class="auth-card">
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-form="form-login" type="button">Iniciar sesión</button>
+            <button class="tab" data-form="form-registro" type="button">Registrarse</button>
+        </div>
+
+        <!-- LOGIN: POST /auth/login -->
+        <form id="form-login" class="form">
+            <label>Usuario <input name="username" required autocomplete="username" placeholder="admin"></label>
+            <label>Contraseña <input name="password" type="password" required autocomplete="current-password" placeholder="••••••"></label>
+            <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+
+        <!-- REGISTRO: POST /auth/register (queda como EMPLEADO) -->
+        <form id="form-registro" class="form hidden">
+            <label>Usuario <input name="username" required minlength="3" maxlength="50"></label>
+            <label>Contraseña <input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+            <p class="muted small">Las cuentas nuevas quedan con rol EMPLEADO. Solo un ADMIN puede crear administradores.</p>
+            <button class="btn btn-primary" type="submit">Crear cuenta</button>
+        </form>
+
+        <div id="mensaje" class="alert hidden"></div>
+        <p class="muted small api-info">API: <code id="api-url"></code></p>
+    </section>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

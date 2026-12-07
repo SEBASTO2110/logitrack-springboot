@@ -87,7 +87,7 @@ public class MovimientoServiceImpl implements MovimientoService {
 
         //5. Armar el movimiento y mover el stock
         Movimiento movimiento = new Movimiento();
-        movimiento.setFecha(LocalDateTime.now());
+        movimiento.setFecha(LocalDateTime.now().withNano(0));
         movimiento.setTipo(dto.tipo());
         movimiento.setUsuario(usuario);
         movimiento.setBodegaOrigen(origen);
